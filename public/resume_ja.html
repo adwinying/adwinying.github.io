@@ -33,6 +33,197 @@
 
   <h2 class="mb-4">
     <div class="space-x-2">
+      <strong>CREFIL株式会社</strong>
+      <span>事業内容：コンサルティング・マーケティング事業</span>
+    </div>
+    <div class="space-x-2">
+      <span>設立：2019年1月7日</span>
+      <span>資本金：1,000万円</span>
+      <span>従業員数：約50名</span>
+    </div>
+    <div class="space-x-2">
+      <span>2026年1月〜現在</span>
+      <span>デジタルマーケティング事業部　Tech Leader</span>
+    </div>
+  </h2>
+
+  <div class="ml-8 mb-6 break-inside-avoid">
+    <h3 class="font-bold">
+      【新規開発】社員のスキル自己評価を管理する社内プラットフォーム
+    </h3>
+
+    <div class="ml-4 flex flex-col">
+      <span>【開発期間】2026年5月〜2026年6月</span>
+      <span>【開発チーム規模】1人</span>
+      <span>【利用者規模】約50人</span>
+
+      <span>【使用している技術スタック】</span>
+      <div class="ml-4 flex flex-col">
+        <span>バックエンド：Bun・TypeScript・Elysia・Drizzle ORM・Better Auth・Zod</span>
+        <span>フロントエンド：React・TanStack Router・Tailwind CSS・Vite</span>
+        <span>データベース：PostgreSQL</span>
+        <span>LLM：Vercel AI SDK・Google Gemini</span>
+      </div>
+
+      <span>【職務】</span>
+      <div class="ml-4 flex flex-col">
+        <span>Excel・PowerPointで運用していた隔月のスキル自己評価を、社内Webプラットフォームへ置き換える企画・要件定義・ドメイン設計・実装を1人で担当</span>
+        <span>提出前の下書きと、提出時点の評価基準を保持する不変のスナップショットを分離</span>
+        <span>未回答とLv0（未経験）を別の状態として扱い、回答者の意図を保持するデータモデルを設計</span>
+        <span>ロールを介した権限管理、過去のExcelファイルの一括取り込み、LLMによる記入補助を実装</span>
+        <span>用語集とADRをリポジトリに置き、AIエージェントとの設計検討で決まった内容を実装と同期</span>
+      </div>
+
+      <span>【成果】</span>
+      <div class="ml-4 flex flex-col">
+        <span>前回ファイルを複製する手作業と、評価基準の版ずれが起きない仕組みを構築</span>
+        <span>現在は導入準備中で、運用効果を測定予定</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="ml-8 mb-6 break-inside-avoid">
+    <h3 class="font-bold">
+      【新規開発】社内ナレッジを検索するSlackボット
+    </h3>
+
+    <div class="ml-4 flex flex-col">
+      <span>【開発期間】2026年5月〜2026年6月</span>
+      <span>【開発チーム規模】1人</span>
+      <span>【利用者規模】約50人</span>
+
+      <span>【使用している技術スタック】</span>
+      <div class="ml-4 flex flex-col">
+        <span>アプリケーション：Bun・TypeScript・Elysia・Zod</span>
+        <span>Slack連携：Slack Bolt（Socket Mode）</span>
+        <span>LLM：Vercel AI SDK・Google Gemini・Anthropic・OpenAI</span>
+        <span>インフラ：Docker・Kamal・Google Cloud Platform・GitHub Actions</span>
+      </div>
+
+      <span>【職務】</span>
+      <div class="ml-4 flex flex-col">
+        <span>Backlog Wikiの社内ナレッジをSlackから自然言語で検索できるボットを企画し、設計・実装・インフラ・運用を1人で担当</span>
+        <span>ベクトル検索を使わず、LLMがWikiの一覧と本文を取得して最新情報をたどる仕組みを設計</span>
+        <span>回答と出典URLを構造化して返し、利用者が回答の根拠を確認できるように実装</span>
+        <span>LLMの応答時間を考慮してSocket Modeを採用し、処理中のリアクションとSlack向けMarkdown変換を実装</span>
+        <span>LLMプロバイダを環境変数で切り替えられるようにし、mainへのpushからGCPへのデプロイを自動化</span>
+      </div>
+
+      <span>【成果】</span>
+      <div class="ml-4 flex flex-col">
+        <span>自分用に作ったボットが全社展開の承認を得て、社内ボットとして稼働</span>
+        <span>公開から約3ヶ月間無停止で稼働し、LLM APIの呼び出し成功率はほぼ100％を維持</span>
+        <span>LLM APIの無料枠と既存サーバーを利用し、実質的な追加運用費なしで維持</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="ml-8 mb-6 break-inside-avoid">
+    <h3 class="font-bold">
+      【新規開発・保守】大手通信事業者のクレジットカードキャンペーンLP
+    </h3>
+
+    <div class="ml-4 flex flex-col">
+      <span>【開発期間】2026年6月〜</span>
+      <span>【開発チーム規模】3人</span>
+      <span>【利用者規模】各LPに対し約5万〜30万PV</span>
+
+      <span>【使用している技術スタック】</span>
+      <div class="ml-4 flex flex-col">
+        <span>フロントエンド：HTML・CSS・JavaScript</span>
+        <span>その他：Google Tag Manager・GitHub Actions・HTMLHint</span>
+      </div>
+
+      <span>【職務】</span>
+      <div class="ml-4 flex flex-col">
+        <span>カード特典、イベント、モバイル決済に関するキャンペーンLPを新規開発・保守</span>
+        <span>提供された画像素材を用いて、PC・スマートフォン向けのレスポンシブページを実装</span>
+        <span>キャンペーンの文言、期間、画像、リンクを更新</span>
+        <span>HTMLの構文とアセット参照を検証するCIパイプラインを構築</span>
+      </div>
+
+      <span>【取得したスキル】</span>
+      <div class="ml-4 flex flex-col">
+        <span>クレジットカード・ポイント施策に関するコンテンツ運用のドメイン知識</span>
+        <span>HTMLHint・Lycheeを用いた静的ページの品質検証</span>
+        <span>GitHub ActionsとVPN・SFTPを組み合わせた安全なデプロイ</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="ml-8 mb-6 break-inside-avoid">
+    <h3 class="font-bold">
+      【機能追加・保守】交通系ICカード連動キャンペーンプラットフォーム
+    </h3>
+
+    <div class="ml-4 flex flex-col">
+      <span>【開発期間】2026年3月〜</span>
+      <span>【開発チーム規模】3人</span>
+      <span>【利用者規模】約10万人</span>
+
+      <span>【使用している技術スタック】</span>
+      <div class="ml-4 flex flex-col">
+        <span>バックエンド：PHP・Laravel</span>
+        <span>フロントエンド：Vue.js・JavaScript・Bootstrap</span>
+        <span>データベース： MySQL</span>
+        <span>その他： Docker・Backlog</span>
+      </div>
+
+      <span>【職務】</span>
+      <div class="ml-4 flex flex-col">
+        <span>新規サービスの初期設定、既存サービスからアンケート機能の移植を実施</span>
+        <span>端末側の会員情報取得、乗車履歴判定、利用可能時間に関するタッチ処理を改修</span>
+        <span>タッチ履歴CSVの出力項目を設定に応じて切り替え</span>
+        <span>MySQL8.0から8.4へのバージョンアップの実施</span>
+      </div>
+
+      <span>【取得したスキル】</span>
+      <div class="ml-4 flex flex-col">
+        <span>交通系ICカードを用いた識別ID・乗降車履歴などドメイン知識</span>
+        <span>Amazon RDS for MySQLのメジャーバージョンアップとパラメータグループ・オプショングループの管理</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="ml-8 mb-6 break-inside-avoid">
+    <h3 class="font-bold">
+      【新規開発】国内化粧品メーカー向け Salesforce Consumer Goods Cloud のモバイルアプリ
+    </h3>
+
+    <div class="ml-4 flex flex-col">
+      <span>【開発期間】2026年1月〜2026年4月</span>
+      <span>【開発チーム規模】約6人</span>
+      <span>【利用者規模】約5万人</span>
+
+      <span>【使用している技術スタック】</span>
+      <div class="ml-4 flex flex-col">
+        <span>プラットフォーム：Salesforce Consumer Goods Cloud</span>
+        <span>開発ツール：Salesforce Modeler CLI</span>
+        <span>言語・設定：JavaScript・XML</span>
+      </div>
+
+      <span>【職務】</span>
+      <div class="ml-4 flex flex-col">
+        <span>Salesforce Consumer Goods Cloudモバイルアプリを顧客の業務要件に合わせてカスタマイズ</span>
+        <span>店舗コックピット、訪問計画、顧客ToDo、セールスフォルダーの画面とデータ取得処理を改修</span>
+        <span>訪問状況カード、訪問カレンダー、開始・完了時の確認、実際の入店・退店時刻を追加</span>
+        <span>終了予定から1時間以上経過した未完了訪問のアラートを実装</span>
+        <span>担当CA、コンタクトランク、売上ランクに応じた絞り込み・並び順・集計表示を調整</span>
+        <span>日本語表記、項目の表示条件、写真タグ、添付ファイル表示を改修し、不具合を修正</span>
+      </div>
+
+      <span>【取得したスキル】</span>
+      <div class="ml-4 flex flex-col">
+        <span>Salesforce Consumer Goods Cloudにおける店舗・顧客・訪問・タスク管理のドメイン知識</span>
+        <span>Business Object・Data Source・Process Flow・User Interfaceをまたぐ改修</span>
+        <span>JavaScript・XMLによる業務ロジックとUI定義の実装</span>
+        <span>訪問・顧客・タスク管理業務に合わせた絞り込み・並び順・表示制御</span>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="mb-4">
+    <div class="space-x-2">
       <strong>レバレジーズ株式会社</strong>
       <span>事業内容：自社メディア・人材関連・システムエンジニアリング事業</span>
     </div>
@@ -42,7 +233,7 @@
       <span>従業員数：1,000名以上</span>
     </div>
     <div class="space-x-2">
-      <span>2021年11月〜現在</span>
+      <span>2021年11月〜2025年12月</span>
       <span>SES開発部</span>
     </div>
   </h2>
@@ -73,7 +264,7 @@
     </h3>
 
     <div class="ml-4 flex flex-col">
-      <span>【開発期間】2025年8月〜</span>
+      <span>【開発期間】2025年8月〜2025年12月</span>
       <span>【開発チーム規模】約10人</span>
       <span>【利用者規模】約1万人</span>
 
