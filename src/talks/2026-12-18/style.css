@@ -1,0 +1,189 @@
+/* 配色: ライトモードは 600 系、ダークモードは 400 系 */
+:root {
+  --c-orange: #ea580c;
+  --c-sky: #0284c7;
+  --c-violet: #7c3aed;
+  --c-yellow: #ca8a04;
+  --c-green: #16a34a;
+  --c-emerald: #059669;
+  --c-teal: #0d9488;
+  --c-pink: #db2777;
+  --c-red: #dc2626;
+  --c-gray: #6b7280;
+}
+
+html.dark {
+  --c-orange: #fb923c;
+  --c-sky: #38bdf8;
+  --c-violet: #a78bfa;
+  --c-yellow: #facc15;
+  --c-green: #4ade80;
+  --c-emerald: #34d399;
+  --c-teal: #2dd4bf;
+  --c-pink: #f472b6;
+  --c-red: #f87171;
+  --c-gray: #9ca3af;
+}
+
+/* スライドに直接書いた 400 系のユーティリティも、ライトモードでは同じ配色に寄せる */
+html:not(.dark) {
+  .text-orange-400 { color: var(--c-orange); }
+  .text-sky-400 { color: var(--c-sky); }
+  .text-violet-400 { color: var(--c-violet); }
+  .text-yellow-400 { color: var(--c-yellow); }
+  .text-green-400 { color: var(--c-green); }
+  .text-emerald-400 { color: var(--c-emerald); }
+  .text-pink-400 { color: var(--c-pink); }
+  .border-orange-400,
+  .\!border-orange-400 { border-color: var(--c-orange) !important; }
+  .border-sky-400,
+  .\!border-sky-400 { border-color: var(--c-sky) !important; }
+  .border-violet-400,
+  .\!border-violet-400 { border-color: var(--c-violet) !important; }
+  .border-yellow-400,
+  .\!border-yellow-400 { border-color: var(--c-yellow) !important; }
+  .border-green-400,
+  .\!border-green-400 { border-color: var(--c-green) !important; }
+  .border-emerald-400,
+  .\!border-emerald-400 { border-color: var(--c-emerald) !important; }
+  .border-red-400,
+  .\!border-red-400 { border-color: var(--c-red) !important; }
+  .border-gray-400,
+  .\!border-gray-400 { border-color: var(--c-gray) !important; }
+  .bg-orange-400 { background-color: var(--c-orange); }
+  .bg-violet-400 { background-color: var(--c-violet); }
+  .from-green-400 { --un-gradient-from: var(--c-green); }
+  .via-yellow-400 { --un-gradient-stops: var(--un-gradient-from), var(--c-yellow), var(--un-gradient-to); }
+  .to-red-400 { --un-gradient-to: var(--c-red); }
+}
+
+/* フロー図の部品 */
+.node {
+  @apply px-3 py-2 rounded-lg border-2 text-center text-sm leading-snug bg-white/5;
+  border-color: var(--node-color, var(--c-gray));
+}
+
+.node.ai {
+  --node-color: var(--c-violet);
+}
+
+.node.human {
+  --node-color: var(--c-orange);
+}
+
+.node.trigger {
+  --node-color: var(--c-sky);
+}
+
+.node.gate {
+  --node-color: var(--c-yellow);
+}
+
+/* 技術スタック・インフラのカテゴリ色 */
+.node.backend {
+  --node-color: var(--c-emerald);
+}
+
+.node.frontend {
+  --node-color: var(--c-pink);
+}
+
+.node.infra {
+  --node-color: var(--c-sky);
+}
+
+.node.test {
+  --node-color: var(--c-yellow);
+}
+
+.arrow {
+  @apply text-2xl opacity-70 mx-auto;
+}
+
+/* v-click: ふわっと浮き上がる */
+.slidev-vclick-target.pop {
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.slidev-vclick-hidden.pop {
+  transform: translateY(16px) scale(0.95);
+}
+
+/* v-click: 矢印を描くように表示（opacity の !important より詳細度を上げる） */
+.slidev-vclick-target.draw {
+  transition: clip-path 0.5s ease;
+  clip-path: inset(0);
+}
+
+.slidev-vclick-hidden.draw.r {
+  clip-path: inset(0 100% 0 0);
+  opacity: 1 !important;
+}
+
+.slidev-vclick-hidden.draw.l {
+  clip-path: inset(0 0 0 100%);
+  opacity: 1 !important;
+}
+
+.slidev-vclick-hidden.draw.d {
+  clip-path: inset(0 0 100% 0);
+  opacity: 1 !important;
+}
+
+.slidev-vclick-hidden.draw.u {
+  clip-path: inset(100% 0 0 0);
+  opacity: 1 !important;
+}
+
+/* v-click: 上から落ちてくる */
+.slidev-vclick-target.drop {
+  transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.slidev-vclick-hidden.drop {
+  transform: translateY(-40px);
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgb(249 115 22 / 0.6);
+  }
+
+  100% {
+    box-shadow: 0 0 0 14px rgb(249 115 22 / 0);
+  }
+}
+
+.pulse {
+  animation: pulse-ring 1.5s ease-out infinite;
+}
+
+/* v-click: 下から伸びる（棒グラフ） */
+.slidev-vclick-target.grow {
+  transform-origin: bottom;
+  transition: opacity 0.4s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.slidev-vclick-hidden.grow {
+  transform: scaleY(0);
+}
+
+/* カードが出るときに1回だけ回る */
+.spin-in {
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.slidev-vclick-hidden .spin-in {
+  transform: rotate(-360deg);
+}
+
+/* v-click: 親が出るときに、子が順番に下から伸びる（遅延は各要素の transition-delay で指定） */
+.bar-in {
+  transform-origin: bottom;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.slidev-vclick-hidden .bar-in {
+  transform: scaleY(0);
+  opacity: 0;
+}
