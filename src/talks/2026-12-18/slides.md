@@ -8,7 +8,7 @@ layout: section
 
 # WorkQuest<br>技術発表
 
-https://iAdw.in/talks/2026-12-18
+AIスクラッチ領域強化チーム
 
 <!--
 お疲れ様です、AIスクラッチ領域強化チームのAdwinです。
@@ -184,7 +184,7 @@ AIで経験値を評価する仕組みと、
 チームを編成して3パーティで戦う対戦にして、
 最適な編成を組まないと勝てないように調整しました
 
-[click] 試行錯誤の末に、今のゲームの仕様になっています
+試行錯誤の末に、今のゲームの仕様になっています
 -->
 
 ---
@@ -476,19 +476,22 @@ layout: section
 -->
 
 ---
+# 3つ出した後、最初の章（信頼を築く）だけを強調する
+clicks: 4
+---
 
 # どうやって実現する？
 
 <div class="grid grid-cols-3 gap-8 mt-14">
-  <div v-click="1" class="pop node ai !p-5 flex flex-col items-center gap-3">
+  <div v-click="1" :class="{ 'scale-110': $clicks >= 4 }" class="pop node ai !p-5 flex flex-col items-center gap-3">
     <mdi-shield-check class="text-5xl text-violet-400" />
     <div class="text-xl font-bold">信頼を築く</div>
   </div>
-  <div v-click="2" class="pop node trigger !p-5 flex flex-col items-center gap-3">
+  <div v-click="2" :class="{ 'opacity-30': $clicks >= 4 }" class="pop node trigger !p-5 flex flex-col items-center gap-3">
     <mdi-sync class="spin-in text-5xl text-sky-400" />
     <div class="text-xl font-bold">ループを作る</div>
   </div>
-  <div v-click="3" class="pop node !p-5 flex flex-col items-center gap-3" style="--node-color: var(--c-green)">
+  <div v-click="3" :class="{ 'opacity-30': $clicks >= 4 }" class="pop node !p-5 flex flex-col items-center gap-3" style="--node-color: var(--c-green)">
     <mdi-sprout class="text-5xl text-green-400" />
     <div class="text-xl font-bold">継続的のお手入れ</div>
   </div>
@@ -502,6 +505,8 @@ layout: section
 [click] 2つ目は、ループを作って、AIが自律的に動けるようにすること
 
 [click] 3つ目は、作った環境の手入れを続けることです
+
+[click] まずは1つ目、信頼を築くことから話します
 -->
 
 ---
@@ -523,6 +528,10 @@ layout: section
   <div class="node gate h-20 flex items-center justify-center">曖昧さのない仕様</div>
   <mdi-arrow-right class="arrow" />
   <div class="node ai h-20 flex items-center justify-center">実装</div>
+</div>
+
+<div v-click="2" class="pop text-center text-xs opacity-60 mt-10">
+  社内ブログ記事：<a href="https://note.com/crefil/n/nb6a671bdfa01">AIに詰めてもらう。 /grill-me スキルで、動き出す前に認識を揃える｜CREFIL</a>
 </div>
 
 <!--
@@ -577,7 +586,7 @@ const steps = [
 
 少しずつタスクの規模を大きくして信頼を構築していきます。
 
-最終的には、システムを監視して、修正まで自動でpushする
+最終的には、システムを監視して、修正まで自動で反映する
 
 うまくいったら次のステップへ進む。この繰り返しで信頼を積み上げていきます
 -->
@@ -608,7 +617,7 @@ layout: two-cols
 
 [click] トークンをもっと燃やすことです
 
-[click] 例えばこちらのツイートによると、半年前ぐらいはAIで生成したPRにバグが入っていたんですが、
+例えばこちらのツイートによると、半年前ぐらいはAIで生成したPRにバグが入っていたんですが、
 実装の2、3倍のトークンを検証にかけたらこの問題が解消されたそうです。
 -->
 
@@ -671,6 +680,8 @@ const box = (x, y, w, h) => ({
 -->
 
 ---
+hide: true
+---
 
 # 決定的な層を優先する
 
@@ -707,15 +718,15 @@ const box = (x, y, w, h) => ({
 # どうやって実現する？
 
 <div class="grid grid-cols-3 gap-8 mt-14">
-  <div class="node ai !p-5 flex flex-col items-center gap-3">
+  <div class="opacity-30 node ai !p-5 flex flex-col items-center gap-3">
     <mdi-shield-check class="text-5xl text-violet-400" />
     <div class="text-xl font-bold">信頼を築く</div>
   </div>
-  <div class="node trigger !p-5 flex flex-col items-center gap-3">
+  <div class="scale-110 node trigger !p-5 flex flex-col items-center gap-3">
     <mdi-sync class="spin-in text-5xl text-sky-400" />
     <div class="text-xl font-bold">ループを作る</div>
   </div>
-  <div class="node !p-5 flex flex-col items-center gap-3" style="--node-color: var(--c-green)">
+  <div class="opacity-30 node !p-5 flex flex-col items-center gap-3" style="--node-color: var(--c-green)">
     <mdi-sprout class="text-5xl text-green-400" />
     <div class="text-xl font-bold">継続的のお手入れ</div>
   </div>
@@ -897,6 +908,8 @@ layout: two-cols
 調査の結果、Gmailの採点ルールの書き方が曖昧だったことがわかりました
 
 本番への書き込みが必要な場合は、手順を出して人間の承認をもらってから実施することになります
+
+ちなみに、Claudeで変なスクリプトを実行させるや裏技探しで不審な行為も報告されています。トークンや時間の無駄遣いを避けましょう
 -->
 
 ---
@@ -904,15 +917,15 @@ layout: two-cols
 # どうやって実現する？
 
 <div class="grid grid-cols-3 gap-8 mt-14">
-  <div class="node ai !p-5 flex flex-col items-center gap-3">
+  <div class="opacity-30 node ai !p-5 flex flex-col items-center gap-3">
     <mdi-shield-check class="text-5xl text-violet-400" />
     <div class="text-xl font-bold">信頼を築く</div>
   </div>
-  <div class="node trigger !p-5 flex flex-col items-center gap-3">
+  <div class="opacity-30 node trigger !p-5 flex flex-col items-center gap-3">
     <mdi-sync class="spin-in text-5xl text-sky-400" />
     <div class="text-xl font-bold">ループを作る</div>
   </div>
-  <div class="node !p-5 flex flex-col items-center gap-3" style="--node-color: var(--c-green)">
+  <div class="scale-110 node !p-5 flex flex-col items-center gap-3" style="--node-color: var(--c-green)">
     <mdi-sprout class="text-5xl text-green-400" />
     <div class="text-xl font-bold">継続的のお手入れ</div>
   </div>
@@ -937,7 +950,7 @@ layout: two-cols
 <!--
 1つ目は、古い情報を消すこと
 
-またpotetoさんの発表から借りパクった絵になりますが、
+potetoさんの発表から借りパクった絵になりますが、
 
 庭に例えると、雑草を取らないと繁殖して、庭が健康な状態ではなくなります
 
