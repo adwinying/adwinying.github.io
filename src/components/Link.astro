@@ -4,11 +4,10 @@ import { cn } from "@/utils/css";
 
 type Props = {
   href: string;
-  ariaLabel?: string;
   class?: string;
 };
 
-const { href, ariaLabel } = Astro.props;
+const { href } = Astro.props;
 ---
 
 {/* The nowrap span stops the icon wrapping onto a line of its own */}
@@ -17,7 +16,6 @@ const { href, ariaLabel } = Astro.props;
   href={href}
   target="_blank"
   rel="noopener"
-  aria-label={ariaLabel}
   ><slot /><span class="whitespace-nowrap"
     >&nbsp;<LinkIcon
       class="ml-1 inline h-[0.6em] w-[0.6em] align-baseline text-mist"
