@@ -16,33 +16,29 @@ const years = [...new Set(posts.map(({ date }) => date.getFullYear()))];
 ---
 
 <div class={cn("space-y-12", Astro.props.class)}>
-  {
-    years.map((year) => (
-      <section class="sm:grid sm:grid-cols-[6rem_1fr]">
-        <h2 class="mb-3 text-2xl text-mist sm:mb-0">{year}</h2>
+  {years.map((year) => <section class="sm:grid sm:grid-cols-[6rem_1fr]">
+    <h2 class="mb-3 text-2xl text-mist sm:mb-0">{year}</h2>
 
-        <ul class="space-y-4">
-          {posts
-            .filter(({ date }) => date.getFullYear() === year)
-            .map(({ url, title, date }) => (
-              <li class="flex items-baseline justify-between gap-6">
-                <a
-                  style={`view-transition-name: post-${url.replaceAll("/", "")}; view-transition-class: title`}
-                  href={url}
-                  class="text-pretty text-xl leading-8 hover:text-mist"
-                >
-                  {title}
-                </a>
-                <time
-                  datetime={date.toISOString()}
-                  class="whitespace-nowrap text-mist"
-                >
-                  {formatDate(date).replace(` ${year}`, "")}
-                </time>
-              </li>
-            ))}
-        </ul>
-      </section>
-    ))
-  }
+    <ul class="space-y-4">
+      {posts
+        .filter(({ date }) => date.getFullYear() === year)
+        .map(({ url, title, date }) => <li
+          class="flex items-baseline justify-between gap-6"
+        >
+          <a
+            style={`view-transition-name: post-${url.replaceAll("/", "")}; view-transition-class: title`}
+            href={url}
+            class="text-pretty text-xl leading-8 hover:text-mist"
+          >
+            {title}
+          </a>
+          <time
+            datetime={date.toISOString()}
+            class="whitespace-nowrap text-mist"
+          >
+            {formatDate(date).replace(` ${year}`, "")}
+          </time>
+        </li>)}
+    </ul>
+  </section>)}
 </div>

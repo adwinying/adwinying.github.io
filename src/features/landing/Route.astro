@@ -22,44 +22,47 @@ const stars = plotStars(
 ---
 
 <main class="flex flex-grow overflow-hidden">
-  {
-    /* Equal rows above and below keep the content centred; the sky fills the top one */
-  }
+  {/* Equal rows above and below keep the content centred; the sky fills the top one */}
   <div class="mx-auto grid w-fit grid-rows-[1fr_auto_1fr] pl-[34px] pr-6">
     <div class="sky-space">
       {/* Pointer-only extra: the Blog page lists the same posts */}
       <svg class="sky" height={SKY_HEIGHT} aria-hidden="true">
-        <path class="line line-in opacity-50" d={strandPath} pathLength="1"
+        <path
+          class="line line-in opacity-50"
+          d={strandPath}
+          pathLength="1"
         ></path>
         <path class="line line-in" d={linePath} pathLength="1"></path>
-        {
-          stars.map(({ slug, title, x, y, radius, twinkleSeconds }) => (
-            <a href={`/${slug}/`} class="star" tabindex="-1">
-              <circle cx={x} cy={y} r="11" fill="transparent" />
-              <circle
-                class="star-dot"
-                cx={x}
-                cy={y}
-                r={radius}
-                style={`--twinkle: ${twinkleSeconds.toFixed(2)}s`}
-              />
-              <text
-                x={x > 450 ? x - 14 : x + 14}
-                y={y + 5}
-                text-anchor={x > 450 ? "end" : "start"}
-              >
-                {title}
-              </text>
-            </a>
-          ))
-        }
+        {stars.map(({ slug, title, x, y, radius, twinkleSeconds }) => <a
+          href={`/${slug}/`}
+          class="star"
+          tabindex="-1"
+        >
+          <circle cx={x} cy={y} r="11" fill="transparent" />
+          <circle
+            class="star-dot"
+            cx={x}
+            cy={y}
+            r={radius}
+            style={`--twinkle: ${twinkleSeconds.toFixed(2)}s`}
+          />
+          <text
+            x={x > 450 ? x - 14 : x + 14}
+            y={y + 5}
+            text-anchor={x > 450 ? "end" : "start"}
+          >
+            {title}
+          </text>
+        </a>)}
       </svg>
     </div>
 
     <div class="relative pl-9 sm:pl-12">
       <div class="relative">
         {/* Hidden behind the home ring, ready to leave for the next page */}
-        <span class="station station-train" style="view-transition-name: train"
+        <span
+          class="station station-train"
+          style="view-transition-name: train"
         ></span>
         <span
           class="station station-home"
@@ -74,19 +77,15 @@ const stars = plotStars(
 
       <nav class="mt-7 sm:mt-8" aria-label="Main">
         <ul>
-          {
-            stops.map(({ name, url }) => (
-              <li>
-                <a
-                  href={url}
-                  class="stop relative block py-2.5 text-2xl hover:text-lamp"
-                >
-                  <span class="station" style={ringTransition(name)} />
-                  {name}
-                </a>
-              </li>
-            ))
-          }
+          {stops.map(({ name, url }) => <li>
+            <a
+              href={url}
+              class="stop relative block py-2.5 text-2xl hover:text-lamp"
+            >
+              <span class="station" style={ringTransition(name)} />
+              {name}
+            </a>
+          </li>)}
         </ul>
       </nav>
 

@@ -45,16 +45,14 @@ const { Content } = await render(post);
         <TagLinks tags={tags} />
       </div>
 
-      {
-        thumbnail && (
-          <Image
-            class="mt-10 aspect-video w-full object-cover"
-            src={thumbnail}
-            alt=""
-            widths={[350, 700, 1400]}
-          />
-        )
-      }
+      {thumbnail && (
+        <Image
+          class="mt-10 aspect-video w-full object-cover"
+          src={thumbnail}
+          alt=""
+          widths={[350, 700, 1400]}
+        />
+      )}
 
       <div
         class="prose prose-lg mt-10 max-w-none font-slab font-[350] prose-headings:font-serif prose-a:font-[350] prose-strong:font-medium prose-th:font-medium prose-a:decoration-mist prose-a:underline-offset-4 hover:prose-a:text-mist prose-figcaption:text-center"

@@ -9,11 +9,7 @@ interface Props {
 ---
 
 <ul class={cn("-ml-2.5 flex", Astro.props.class)}>
-  {
-    connect.map(({ title, icon, url }) => (
-      <li>
-        <IconLink href={url} icon={icon} label={title} />
-      </li>
-    ))
-  }
+  {connect.map(({ title, icon, url }) => <li>
+    <IconLink href={url} icon={icon} label={title} />
+  </li>)}
 </ul>

@@ -21,43 +21,39 @@ const links = [{ name: "Home", url: "/" }, ...stops];
         "before:border-t-[1.5px] before:border-cream",
       )}
     >
-      {
-        links.map(({ name, url }) => (
-          <li>
-            <a
-              href={url}
-              class={cn(
-                "group relative block whitespace-nowrap hover:text-lamp",
-                name === current && "text-lamp",
-              )}
-              aria-current={name === current ? "true" : undefined}
-            >
-              <span
-                class={cn(
-                  "mb-2 block h-[13px] w-[13px] rounded-full border-[1.5px]",
-                  "border-cream bg-midnight group-hover:border-lamp",
-                  url === "/" && "-mt-0.5 mb-1.5 h-[17px] w-[17px] border-4",
-                )}
-                style={ringTransition(name)}
-              />
-              {name === current && (
-                <span
-                  class="absolute left-0 top-0 h-[13px] w-[13px] rounded-full bg-lamp"
-                  style="view-transition-name: train"
-                />
-              )}
-              {url === "/" ? (
-                <>
-                  <Logo class="inline h-[0.85em] align-baseline" />
-                  <span class="sr-only">{name}</span>
-                </>
-              ) : (
-                name
-              )}
-            </a>
-          </li>
-        ))
-      }
+      {links.map(({ name, url }) => <li>
+        <a
+          href={url}
+          class={cn(
+            "group relative block whitespace-nowrap hover:text-lamp",
+            name === current && "text-lamp",
+          )}
+          aria-current={name === current ? "true" : undefined}
+        >
+          <span
+            class={cn(
+              "mb-2 block h-[13px] w-[13px] rounded-full border-[1.5px]",
+              "border-cream bg-midnight group-hover:border-lamp",
+              url === "/" && "-mt-0.5 mb-1.5 h-[17px] w-[17px] border-4",
+            )}
+            style={ringTransition(name)}
+          />
+          {name === current && (
+            <span
+              class="absolute left-0 top-0 h-[13px] w-[13px] rounded-full bg-lamp"
+              style="view-transition-name: train"
+            />
+          )}
+          {url === "/" ? (
+            <>
+              <Logo class="inline h-[1.15em] align-baseline" />
+              <span class="sr-only">{name}</span>
+            </>
+          ) : (
+            name
+          )}
+        </a>
+      </li>)}
     </ol>
   </nav>
 </header>

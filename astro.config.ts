@@ -24,7 +24,6 @@ export default defineConfig({
           visit(tree, "figure", (figure) => {
             // eslint-disable-next-line @typescript-eslint/ban-ts-comment
             // @ts-ignore
-            // eslint-disable-next-line no-param-reassign
             delete figure.value;
           });
         },
