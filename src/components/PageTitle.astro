@@ -1,0 +1,14 @@
+---
+interface Props {
+  transitionName?: string;
+}
+
+const { transitionName = "none" } = Astro.props;
+---
+
+<h1
+  class="w-fit text-balance text-4xl leading-tight sm:text-5xl sm:leading-tight"
+  style={`view-transition-name: ${transitionName}; view-transition-class: title`}
+>
+  <slot />
+</h1>

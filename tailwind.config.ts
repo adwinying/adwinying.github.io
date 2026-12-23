@@ -5,13 +5,19 @@ module.exports = {
   content: ["./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}"],
   theme: {
     extend: {
+      colors: {
+        // Same background as mayonacalabs.com
+        midnight: "#171a20",
+        night: "#0f172a",
+        cream: "#efe7d3",
+        mist: "#9b9b96",
+        lamp: "#ffb870",
+      },
       fontFamily: {
-        sans: ['"Open Sans"', ...defaultTheme.fontFamily.sans],
-        serif: ["Georgia", ...defaultTheme.fontFamily.serif],
-        title: ["Montserrat", ...defaultTheme.fontFamily.sans],
+        serif: ['"Shippori Mincho"', ...defaultTheme.fontFamily.serif],
       },
       maxWidth: {
-        blog: "46rem",
+        page: "46rem",
       },
     },
   },

@@ -90,10 +90,31 @@ type Project = {
   title: string;
   tags: string[];
   description: string;
-  img: ImageMetadata;
+  img?: ImageMetadata;
   url: string;
 };
 export const projects = [
+  {
+    title: "The Maestro",
+    tags: ["ZMK"],
+    description:
+      "A wireless 60% ortho split keyboard with a built-in trackball, powered by ZMK.",
+    url: "https://github.com/adwinying/zmk-config-the_maestro",
+  },
+  {
+    title: "php",
+    tags: ["PHP", "Github Actions"],
+    description:
+      "Standalone PHP binaries repackaged into GitHub Releases, no build required.",
+    url: "https://github.com/adwinying/php",
+  },
+  {
+    title: "Kindash",
+    tags: ["Typescript", "Bun", "Elysia", "UnoCSS", "Puppeteer", "Docker"],
+    description:
+      "Turns a Kindle's screensaver into a dashboard, using Bun and Elysia.",
+    url: "https://github.com/adwinying/kindash",
+  },
   {
     title: "WeatherOTG",
     tags: [
@@ -126,7 +147,7 @@ export const projects = [
       "Github Actions",
       "Fly.io",
     ],
-    description: "A full-stack Pintrest clone.",
+    description: "A full-stack Pinterest clone built with Remix and Prisma.",
     img: projPinit,
     url: "https://pinit.fly.dev/",
   },
@@ -145,7 +166,7 @@ export const projects = [
       "Fly.io",
     ],
     description:
-      "A full-stack web application with a built-in reservation system.",
+      "A hotel website with a built-in reservation system, powered by Laravel, Inertia.js and Vue.",
     img: projHotelHamlet,
     url: "https://hotel-hamlet.fly.dev/admin",
   },
@@ -164,7 +185,8 @@ export const projects = [
       "Prettier",
       "Vitest",
     ],
-    description: "Web-based roguelike dungeon game.",
+    description:
+      "A web-based roguelike dungeon game built with React and Jotai.",
     img: projRoguelike,
     url: "https://iadw.in/roguelike2",
   },
@@ -179,14 +201,14 @@ export const projects = [
       "Meilisearch",
     ],
     description:
-      "A set of commonly used services in web development all bundled in a docker compose file.",
+      "Common web development services in one Docker Compose file, including MySQL, PostgreSQL and Redis.",
     img: projWebdev,
     url: "https://github.com/adwinying/webdev",
   },
   {
     title: "Server Provisioning",
     tags: ["Terraform", "Ansible", "MergerFS", "Let's Encrypt", "Wireguard"],
-    description: "Automated provisioning of homelab servers.",
+    description: "Homelab infrastructure as code, using Terraform and Ansible.",
     img: projServerProvisioning,
     url: "https://github.com/adwinying/server-provisioning",
   },
@@ -204,9 +226,14 @@ export const connect = [
     url: "https://linkedin.com/in/adwinying",
   },
   {
-    title: "Github",
+    title: "GitHub",
     icon: "Github",
     url: "https://github.com/adwinying",
+  },
+  {
+    title: "Qiita",
+    icon: "Qiita",
+    url: "https://qiita.com/adwin",
   },
   {
     title: "Email",

@@ -1,3 +1,36 @@
+:root {
+  color-scheme: dark;
+}
+
+::selection {
+  background: theme("colors.cream");
+  color: theme("colors.night");
+}
+
+:focus-visible {
+  outline: 2px solid theme("colors.cream");
+  outline-offset: 4px;
+}
+
+.prose {
+  --tw-prose-body: theme("colors.cream");
+  --tw-prose-headings: theme("colors.cream");
+  --tw-prose-lead: theme("colors.cream");
+  --tw-prose-links: theme("colors.cream");
+  --tw-prose-bold: theme("colors.cream");
+  --tw-prose-counters: theme("colors.mist");
+  --tw-prose-bullets: theme("colors.mist");
+  --tw-prose-hr: theme("colors.mist / 30%");
+  --tw-prose-quotes: theme("colors.cream");
+  --tw-prose-quote-borders: theme("colors.mist");
+  --tw-prose-captions: theme("colors.mist");
+  --tw-prose-code: theme("colors.cream");
+  --tw-prose-pre-code: theme("colors.cream");
+  --tw-prose-pre-bg: theme("colors.night");
+  --tw-prose-th-borders: theme("colors.mist / 50%");
+  --tw-prose-td-borders: theme("colors.mist / 25%");
+}
+
 .prose-lg picture {
   width: 100%;
   text-align: center;
@@ -5,4 +38,77 @@
 
 .prose-lg picture + figcaption {
   margin-top: -24px;
+}
+
+/* Shiki writes the theme's background as an inline style */
+.prose .astro-code {
+  background-color: theme("colors.night") !important;
+}
+
+/* Nord's comment colour is unreadable on night */
+.prose .astro-code span[style*="#616E88" i] {
+  color: theme("colors.mist") !important;
+}
+
+/*
+ * Page transitions: the old page clears, then the new one fades in, while
+ * whatever both pages share (the rings, the train, a post's title) travels across.
+ */
+::view-transition {
+  background: theme("colors.midnight");
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+::view-transition-group(train) {
+  z-index: 1;
+}
+
+::view-transition-group(ring-Home) {
+  z-index: 2;
+}
+
+::view-transition-old(root),
+::view-transition-old(*):only-child {
+  animation-duration: 0.12s;
+}
+
+::view-transition-new(root),
+::view-transition-new(*):only-child {
+  animation-duration: 0.25s;
+  animation-delay: 0.12s;
+}
+
+/* Titles wrap differently on each page, so crossfading them would ghost */
+::view-transition-old(.title) {
+  display: none;
+}
+
+::view-transition-new(.title) {
+  animation-name: none;
+}
+
+::view-transition-old(.title):only-child {
+  display: block;
+}
+
+::view-transition-new(.title):only-child {
+  animation-name: fade-in;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
 }

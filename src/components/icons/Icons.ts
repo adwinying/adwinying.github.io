@@ -14,6 +14,10 @@ import Mail from "@/components/icons/Mail.astro";
 // @ts-ignore
 import Menu from "@/components/icons/Menu.astro";
 // @ts-ignore
+import Qiita from "@/components/icons/Qiita.astro";
+// @ts-ignore
+import Rss from "@/components/icons/Rss.astro";
+// @ts-ignore
 import Server from "@/components/icons/Server.astro";
 // @ts-ignore
 import User from "@/components/icons/User.astro";
@@ -29,6 +33,8 @@ export const Icon = {
   Linkedin,
   Mail,
   Menu,
+  Qiita,
+  Rss,
   Server,
   User,
 };

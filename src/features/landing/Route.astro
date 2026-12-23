@@ -1,0 +1,240 @@
+---
+import { getCollection } from "astro:content";
+
+import ConnectLinks from "@/components/ConnectLinks.astro";
+import { stops, ringTransition } from "@/components/stops";
+import {
+  SKY_HEIGHT,
+  linePath,
+  plotStars,
+  strandPath,
+} from "@/features/landing/sky";
+
+const posts = await getCollection("posts", ({ data }) => !data.draft);
+const stars = plotStars(
+  posts.map(({ slug, data, body }) => ({
+    slug,
+    title: data.title,
+    date: data.date,
+    length: body.length,
+  })),
+);
+---
+
+<main class="flex flex-grow overflow-hidden">
+  {
+    /* Equal rows above and below keep the content centred; the sky fills the top one */
+  }
+  <div class="mx-auto grid w-fit grid-rows-[1fr_auto_1fr] pl-[34px] pr-6">
+    <div class="sky-space">
+      {/* Pointer-only extra: the Blog page lists the same posts */}
+      <svg class="sky" height={SKY_HEIGHT} aria-hidden="true">
+        <path class="line line-in opacity-50" d={strandPath} pathLength="1"
+        ></path>
+        <path class="line line-in" d={linePath} pathLength="1"></path>
+        {
+          stars.map(({ slug, title, x, y, radius, twinkleSeconds }) => (
+            <a href={`/${slug}/`} class="star" tabindex="-1">
+              <circle cx={x} cy={y} r="11" fill="transparent" />
+              <circle
+                class="star-dot"
+                cx={x}
+                cy={y}
+                r={radius}
+                style={`--twinkle: ${twinkleSeconds.toFixed(2)}s`}
+              />
+              <text
+                x={x > 450 ? x - 14 : x + 14}
+                y={y + 5}
+                text-anchor={x > 450 ? "end" : "start"}
+              >
+                {title}
+              </text>
+            </a>
+          ))
+        }
+      </svg>
+    </div>
+
+    <div class="relative pl-9 sm:pl-12">
+      <div class="relative">
+        {/* Hidden behind the home ring, ready to leave for the next page */}
+        <span class="station station-train" style="view-transition-name: train"
+        ></span>
+        <span
+          class="station station-home"
+          style={ringTransition("Home")}
+        ></span>
+        <h1 class="text-[clamp(2.5rem,12.5vw,4rem)] leading-none">
+          Adwin Ying
+        </h1>
+      </div>
+
+      <p class="mt-2 text-mist sm:text-lg">Full-stack web dev based in Tokyo</p>
+
+      <nav class="mt-7 sm:mt-8" aria-label="Main">
+        <ul>
+          {
+            stops.map(({ name, url }) => (
+              <li>
+                <a
+                  href={url}
+                  class="stop relative block py-2.5 text-2xl hover:text-lamp"
+                >
+                  <span class="station" style={ringTransition(name)} />
+                  {name}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <footer class="mt-4">
+        <ConnectLinks />
+      </footer>
+    </div>
+  </div>
+</main>
+
+<style>
+  .sky-space {
+    position: relative;
+    container-type: size;
+  }
+
+  .sky {
+    /* Shrink to the space above the name: tan(atan2()) divides two lengths */
+    --scale: min(1, tan(atan2(100cqh, 218px)));
+
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    overflow: visible;
+    transform: scale(var(--scale));
+    transform-origin: left bottom;
+  }
+
+  .line {
+    fill: none;
+    stroke: theme("colors.cream");
+    stroke-width: calc(1.5px / var(--scale));
+    stroke-dasharray: 1;
+  }
+
+  .station {
+    position: absolute;
+    top: 50%;
+    left: calc(theme("spacing.9") * -1);
+    width: 13px;
+    height: 13px;
+    border: 1.5px solid theme("colors.cream");
+    border-radius: 50%;
+    background: theme("colors.midnight");
+    transform: translate(-50%, -50%);
+  }
+
+  .station-train {
+    border-color: theme("colors.lamp");
+    background: theme("colors.lamp");
+  }
+
+  .station-home {
+    border-color: theme("colors.lamp");
+    width: 21px;
+    height: 21px;
+    border-width: 5px;
+  }
+
+  @screen sm {
+    .station {
+      left: calc(theme("spacing.12") * -1);
+    }
+  }
+
+  .stop:hover .station {
+    border-color: theme("colors.lamp");
+    background: theme("colors.lamp");
+  }
+
+  .star-dot {
+    fill: theme("colors.cream");
+  }
+
+  .star text {
+    fill: theme("colors.cream");
+    paint-order: stroke;
+    stroke: theme("colors.midnight");
+    stroke-width: 6px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Keep neighbours from cluttering the title */
+  svg:has(.star:hover) .star-dot {
+    fill: theme("colors.mist / 25%");
+  }
+
+  .star:hover .star-dot.star-dot {
+    fill: theme("colors.cream");
+    animation: none;
+  }
+
+  .star:hover text {
+    opacity: 1;
+  }
+
+  /* Phones in landscape, such as a closed iPhone Duo */
+  @media (max-height: 420px) {
+    h1 {
+      font-size: 3rem;
+    }
+
+    nav {
+      margin-top: 0.5rem;
+    }
+
+    .stop {
+      padding-block: 0.125rem;
+    }
+
+    footer {
+      margin-top: 0;
+    }
+  }
+
+  /* The line runs in from the right, then down past the stops */
+  @media (prefers-reduced-motion: no-preference) {
+    .line-in {
+      animation: run-in 1.6s ease-in-out both;
+    }
+
+    .star {
+      animation: appear 1s 0.6s ease-out both;
+    }
+
+    .star-dot {
+      /* Starting mid-cycle keeps the stars out of step */
+      animation: twinkle var(--twinkle) -20s ease-in-out infinite alternate;
+    }
+  }
+
+  @keyframes run-in {
+    from {
+      stroke-dashoffset: -0.52;
+    }
+  }
+
+  @keyframes twinkle {
+    to {
+      opacity: 0.3;
+    }
+  }
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+</style>

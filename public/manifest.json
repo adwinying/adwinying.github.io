@@ -7,7 +7,7 @@
       "sizes": "512x512"
     }
   ],
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
+  "background_color": "#171a20",
+  "theme_color": "#171a20",
   "display": "fullscreen"
 }
