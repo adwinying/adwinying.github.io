@@ -14,7 +14,7 @@
     "talks:dev": "slidev",
     "talks:sync": "./src/talks/sync_talks.sh",
     "talks:build": "./src/talks/build_talks.sh",
-    "build:all": "run-s -l talks:sync build talks:build"
+    "build:all": "pnpm talks:sync && pnpm build && pnpm talks:build"
   },
   "devDependencies": {
     "@astrojs/check": "^0.2.1",
@@ -31,7 +31,6 @@
     "eslint-plugin-astro": "^0.29.1",
     "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-prettier": "^5.5.0",
-    "npm-run-all": "^4.1.5",
     "playwright-chromium": "^1.53.1",
     "prettier": "^3.6.0",
     "prettier-plugin-astro": "^0.12.3",
@@ -41,8 +40,7 @@
     "remark-gfm": "^3.0.1",
     "retry-cli": "^0.7.0",
     "sharp": "^0.32.6",
-    "typescript": "^5.8.3",
-    "xtend": "^4.0.2"
+    "typescript": "^5.8.3"
   },
   "dependencies": {
     "@astrojs/rss": "^3.0.0",
