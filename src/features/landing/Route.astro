@@ -12,8 +12,8 @@ import {
 
 const posts = await getCollection("posts", ({ data }) => !data.draft);
 const stars = plotStars(
-  posts.map(({ slug, data, body }) => ({
-    slug,
+  posts.map(({ id, data, body = "" }) => ({
+    slug: id,
     title: data.title,
     date: data.date,
     length: body.length,
@@ -118,7 +118,7 @@ const stars = plotStars(
 
   .line {
     fill: none;
-    stroke: theme("colors.cream");
+    stroke: var(--color-cream);
     stroke-width: calc(1.5px / var(--scale));
     stroke-dasharray: 1;
   }
@@ -126,46 +126,46 @@ const stars = plotStars(
   .station {
     position: absolute;
     top: 50%;
-    left: calc(theme("spacing.9") * -1);
+    left: calc(var(--spacing) * 9 * -1);
     width: 13px;
     height: 13px;
-    border: 1.5px solid theme("colors.cream");
+    border: 1.5px solid var(--color-cream);
     border-radius: 50%;
-    background: theme("colors.midnight");
+    background: var(--color-midnight);
     transform: translate(-50%, -50%);
   }
 
   .station-train {
-    border-color: theme("colors.lamp");
-    background: theme("colors.lamp");
+    border-color: var(--color-lamp);
+    background: var(--color-lamp);
   }
 
   .station-home {
-    border-color: theme("colors.lamp");
+    border-color: var(--color-lamp);
     width: 21px;
     height: 21px;
     border-width: 5px;
   }
 
-  @screen sm {
+  @media (width >= 40rem) {
     .station {
-      left: calc(theme("spacing.12") * -1);
+      left: calc(var(--spacing) * 12 * -1);
     }
   }
 
   .stop:hover .station {
-    border-color: theme("colors.lamp");
-    background: theme("colors.lamp");
+    border-color: var(--color-lamp);
+    background: var(--color-lamp);
   }
 
   .star-dot {
-    fill: theme("colors.cream");
+    fill: var(--color-cream);
   }
 
   .star text {
-    fill: theme("colors.cream");
+    fill: var(--color-cream);
     paint-order: stroke;
-    stroke: theme("colors.midnight");
+    stroke: var(--color-midnight);
     stroke-width: 6px;
     opacity: 0;
     pointer-events: none;
@@ -173,11 +173,11 @@ const stars = plotStars(
 
   /* Keep neighbours from cluttering the title */
   svg:has(.star:hover) .star-dot {
-    fill: theme("colors.mist / 25%");
+    fill: --alpha(var(--color-mist) / 25%);
   }
 
   .star:hover .star-dot.star-dot {
-    fill: theme("colors.cream");
+    fill: var(--color-cream);
     animation: none;
   }
 

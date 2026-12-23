@@ -17,9 +17,9 @@ export async function getStaticPaths() {
   return tags.map((tag) => {
     const filteredPosts = posts
       .filter((post) => post.data.tags.includes(tag))
-      .map(({ slug, data }) => ({
+      .map(({ id, data }) => ({
         title: data.title,
-        slug,
+        id,
         date: data.date,
       }));
 
@@ -52,7 +52,7 @@ const { posts } = Astro.props;
       posts={posts
         .sort((a, b) => b.date.getTime() - a.date.getTime())
         .map((post) => ({
-          url: `/${post.slug}/`,
+          url: `/${post.id}/`,
           title: post.title,
           date: post.date,
         }))}

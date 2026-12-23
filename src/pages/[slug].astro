@@ -1,7 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
-import { getCollection } from "astro:content";
+import { getCollection, render } from "astro:content";
 
 import Footer from "@/components/Footer.astro";
 import PageTitle from "@/components/PageTitle.astro";
@@ -18,7 +18,7 @@ export async function getStaticPaths() {
   );
 
   return posts.map((post) => ({
-    params: { slug: post.slug },
+    params: { slug: post.id },
     props: { post },
   }));
 }
@@ -30,7 +30,7 @@ interface Props {
 const { post } = Astro.props;
 const { date, title, excerpt, thumbnail, tags } = post.data;
 
-const { Content } = await post.render();
+const { Content } = await render(post);
 ---
 
 <BaseLayout title={title} description={excerpt} image={thumbnail} isPost>
@@ -38,7 +38,7 @@ const { Content } = await post.render();
 
   <main class="mx-auto w-full max-w-page px-6">
     <article>
-      <PageTitle transitionName={`post-${post.slug}`}>{title}</PageTitle>
+      <PageTitle transitionName={`post-${post.id}`}>{title}</PageTitle>
 
       <div class="mt-5 flex flex-wrap gap-x-6 gap-y-1 text-mist">
         <time datetime={date.toISOString()}>{formatDate(date)}</time>

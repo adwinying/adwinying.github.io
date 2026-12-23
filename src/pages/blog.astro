@@ -28,7 +28,7 @@ const posts = await getCollection(
       posts={posts
         .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
         .map((post) => ({
-          url: `/${post.slug}/`,
+          url: `/${post.id}/`,
           title: post.data.title,
           date: post.data.date,
         }))}

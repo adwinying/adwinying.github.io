@@ -1,7 +1,7 @@
 ---
 import type { ImageMetadata } from "astro";
 import { SEO } from "astro-seo";
-import { ViewTransitions } from "astro:transitions";
+import { ClientRouter } from "astro:transitions";
 
 import { cn } from "@/utils/css";
 
@@ -86,7 +86,7 @@ const seo = {
       )
     }
 
-    <ViewTransitions />
+    <ClientRouter />
 
     <slot name="head" />
   </head>

@@ -17,7 +17,7 @@ export async function GET() {
       .map((post) => ({
         title: post.data.title,
         description: post.data.excerpt,
-        link: `/${post.slug}`,
+        link: `/${post.id}`,
         pubDate: post.data.date,
       })),
   });
