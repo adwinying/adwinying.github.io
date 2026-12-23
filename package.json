@@ -33,7 +33,6 @@
     "prettier-plugin-astro": "^1.1.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "remark-captions": "^2.2.4",
-    "retry-cli": "^0.7.0",
     "sharp": "^0.35.6",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.77.0",
