@@ -1,0 +1,4 @@
+/* Cross out each option once its drawback is revealed */
+.title:has(+ .slidev-vclick-target:not(.slidev-vclick-hidden)) {
+  text-decoration-line: line-through;
+}
