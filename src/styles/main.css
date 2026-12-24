@@ -3,7 +3,7 @@
 
 @theme {
   --color-midnight: #171a20;
-  --color-night: #0f172a;
+  --color-night: #2a303b;
   --color-cream: #efe7d3;
   --color-mist: #9b9b96;
   --color-lamp: #ebcb8b;
@@ -63,9 +63,13 @@
   background-color: var(--color-night) !important;
 }
 
-/* Nord's comment colour is unreadable on night */
+/* Nord's comment and red are too dim on night */
 .prose .astro-code span[style*="#616E88" i] {
   color: var(--color-mist) !important;
+}
+
+.prose .astro-code span[style*="#BF616A" i] {
+  color: #d9828b !important;
 }
 
 /*
