@@ -7,8 +7,10 @@ import {
   SKY_HEIGHT,
   linePath,
   plotStars,
+  squeeze,
   strandPath,
 } from "@/features/landing/sky";
+import { cn } from "@/utils/css";
 
 const posts = await getCollection("posts", ({ data }) => !data.draft);
 const stars = plotStars(
@@ -19,6 +21,11 @@ const stars = plotStars(
     length: body.length,
   })),
 );
+
+const skies = [
+  { scaleX: 1, visibility: "portrait:hidden" },
+  { scaleX: 0.45, visibility: "landscape:hidden" },
+];
 ---
 
 <main class="flex flex-grow overflow-hidden">
@@ -26,35 +33,43 @@ const stars = plotStars(
   <div class="mx-auto grid w-fit grid-rows-[1fr_auto_1fr] pl-[34px] pr-6">
     <div class="sky-space">
       {/* Pointer-only extra: the Blog page lists the same posts */}
-      <svg class="sky" height={SKY_HEIGHT} aria-hidden="true">
+      {skies.map(({ scaleX, visibility }) => <svg
+        class={cn("sky", visibility)}
+        height={SKY_HEIGHT}
+        aria-hidden="true"
+      >
         <path
           class="line line-in opacity-50"
-          d={strandPath}
+          d={squeeze(strandPath, scaleX)}
           pathLength="1"
         ></path>
-        <path class="line line-in" d={linePath} pathLength="1"></path>
+        <path
+          class="line line-in"
+          d={squeeze(linePath, scaleX)}
+          pathLength="1"
+        ></path>
         {stars.map(({ slug, title, x, y, radius, twinkleSeconds }) => <a
           href={`/${slug}/`}
           class="star"
           tabindex="-1"
         >
-          <circle cx={x} cy={y} r="11" fill="transparent" />
+          <circle cx={x * scaleX} cy={y} r="11" fill="transparent" />
           <circle
             class="star-dot"
-            cx={x}
+            cx={x * scaleX}
             cy={y}
             r={radius}
             style={`--twinkle: ${twinkleSeconds.toFixed(2)}s`}
           />
           <text
-            x={x > 450 ? x - 14 : x + 14}
+            x={x * scaleX + (x > 450 ? -14 : 14)}
             y={y + 5}
             text-anchor={x > 450 ? "end" : "start"}
           >
             {title}
           </text>
         </a>)}
-      </svg>
+      </svg>)}
     </div>
 
     <div class="relative pl-9 sm:pl-12">
@@ -105,6 +120,7 @@ const stars = plotStars(
   .sky {
     /* Shrink to the space above the name: tan(atan2()) divides two lengths */
     --scale: min(1, tan(atan2(100cqh, 218px)));
+    --line-start: -0.52;
 
     position: absolute;
     bottom: 0;
@@ -113,6 +129,13 @@ const stars = plotStars(
     overflow: visible;
     transform: scale(var(--scale));
     transform-origin: left bottom;
+  }
+
+  /* The squeezed line is shorter, so it starts further along to be off screen */
+  @media (orientation: portrait) {
+    .sky {
+      --line-start: -0.6;
+    }
   }
 
   .line {
@@ -221,7 +244,7 @@ const stars = plotStars(
 
   @keyframes run-in {
     from {
-      stroke-dashoffset: -0.52;
+      stroke-dashoffset: var(--line-start);
     }
   }
 

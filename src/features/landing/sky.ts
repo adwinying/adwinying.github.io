@@ -28,6 +28,10 @@ export const linePath = `M0 2500V${SKY_HEIGHT}${curves.map(toPath).join("")}L600
 // A second strand that crosses the first, as in the 銀河 logo.
 export const strandPath = `M0 ${SKY_HEIGHT}C0 70,190 35,430 60S800 190,1080 130S1500 -60,2000 -120L6000 -600`;
 
+/** Narrows a path, so that both lines still cross on a portrait screen. */
+export const squeeze = (path: string, by: number) =>
+  path.replace(/(-?\d+) (?=-?\d)/g, (_, x) => `${Math.round(x * by)} `);
+
 function pointAt([p0, p1, p2, p3]: Curve, t: number) {
   const u = 1 - t;
   const at = (axis: keyof Point) =>
