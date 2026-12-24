@@ -155,7 +155,7 @@ Say I have a shell script that uses a secret to run a specific command. I would 
 ```
 $MY_SCRIPT_SECRET
 ```
-CODE: my_script_secret.txt
+Code: my_script_secret.txt
 
 Same for application configs, I would add the secret to the secret note:
 

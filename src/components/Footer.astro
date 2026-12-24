@@ -1,7 +1,12 @@
 ---
+import ConnectLinks from "@/components/ConnectLinks.astro";
+
 const year = new Date().getFullYear();
 ---
 
-<footer class="bg-black py-3 text-center text-gray-50">
-  iAdwin &copy; {year} Adwin Ying.
+<footer
+  class="mx-auto mt-auto flex w-full max-w-page flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 pb-10 pt-24 text-mist"
+>
+  <ConnectLinks />
+  <span>&copy; {year} Adwin Ying</span>
 </footer>

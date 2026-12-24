@@ -1,7 +1,8 @@
+import { unified } from "@astrojs/markdown-remark";
 import sitemap from "@astrojs/sitemap";
-import tailwind from "@astrojs/tailwind";
+import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
-// eslint-disable-next-line import/no-extraneous-dependencies
+import remarkCaptions from "remark-captions";
 import { visit } from "unist-util-visit";
 
 // https://astro.build/config
@@ -10,30 +11,33 @@ export default defineConfig({
   server: {
     host: true,
   },
-  integrations: [tailwind(), sitemap()],
+  integrations: [sitemap()],
+  // The "jsx" default drops spaces between inline elements
+  compressHTML: true,
   markdown: {
-    remarkPlugins: [
-      "remark-gfm",
-      "remark-captions",
-      // temp fix for code blocks not rendering
-      // https://github.com/zestedesavoir/zmarkdown/issues/490
-      () => (tree) => {
-        visit(tree, "figure", (figure) => {
-          // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-          // @ts-ignore
-          // eslint-disable-next-line no-param-reassign
-          delete figure.value;
-        });
-      },
-    ],
-    rehypePlugins: ["rehype-slug"],
+    processor: unified({
+      remarkPlugins: [
+        remarkCaptions,
+        // temp fix for code blocks not rendering
+        // https://github.com/zestedesavoir/zmarkdown/issues/490
+        () => (tree) => {
+          visit(tree, "figure", (figure) => {
+            // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+            // @ts-ignore
+            delete figure.value;
+          });
+        },
+      ],
+    }),
     syntaxHighlight: "shiki",
     shikiConfig: {
       theme: "nord",
+      langAlias: { Dockerfile: "docker" },
       wrap: false,
     },
   },
   vite: {
+    plugins: [tailwindcss()],
     server: {
       watch: {
         ignored: ["**/.direnv/**"],

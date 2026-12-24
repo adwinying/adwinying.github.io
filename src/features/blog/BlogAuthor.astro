@@ -2,8 +2,6 @@
 import { Image } from "astro:assets";
 
 import ProfileImage from "@/assets/avatar.png";
-import Link from "@/components/Link.astro";
-import ChainIcon from "@/components/icons/Chain.astro";
 import { cn } from "@/utils/css";
 
 interface Props {
@@ -11,38 +9,23 @@ interface Props {
 }
 ---
 
-<div
-  class={cn(
-    "flex flex-col space-y-3",
-    "sm:flex-row sm:items-center sm:space-x-5 sm:space-y-0",
-    Astro.props.class,
-  )}
->
-  <div class="w-28 sm:w-32">
-    <Image
-      src={ProfileImage}
-      alt="Adwin Ying's avatar"
-      widths={[130, 260, 520]}
-    />
-  </div>
+<div class={cn("space-y-4", Astro.props.class)}>
+  <Image
+    class="w-16"
+    src={ProfileImage}
+    alt=""
+    widths={[64, 128, 192]}
+    sizes="64px"
+  />
 
-  <div class="flex flex-1 flex-col space-y-1">
-    <span class="text-2xl font-bold">Adwin Ying</span>
-
-    <p class="text-gray-800">
-      Self-taught full-stack web dev based in Tokyo.{" "}
-      <br class="hidden sm:block" />
-      Occasionally wrecks servers through&nbsp;
-      <Link href="https://www.reddit.com/r/selfhosted/">self-hosting</Link>
-      &nbsp;and&nbsp;
-      <Link href="https://www.reddit.com/r/homelab/">homelab-ing</Link>.
+  <div>
+    <a href="/" class="text-lg hover:text-mist">Adwin Ying</a>
+    <p class="mt-1 text-mist">
+      Self-taught full-stack web dev based in Tokyo. Speaks English,
+      <span lang="zh" class="whitespace-nowrap">中文</span>, Bahasa Melayu and
+      <span lang="ja" class="whitespace-nowrap">日本語</span>. Likes cooking and
+      traveling, and occasionally wrecks servers through self-hosting and
+      homelab-ing.
     </p>
-
-    <div class="flex">
-      <Link href="/" class="flex space-x-1">
-        <ChainIcon class="w-4" />
-        <span>https://iAdw.in</span>
-      </Link>
-    </div>
   </div>
 </div>

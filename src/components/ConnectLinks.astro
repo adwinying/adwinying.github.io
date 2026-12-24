@@ -1,0 +1,10 @@
+---
+import IconLink from "@/components/IconLink.astro";
+import { connect } from "@/features/landing/data";
+---
+
+<ul class="-ml-2.5 flex">
+  {connect.map(({ title, icon, url }) => <li>
+    <IconLink href={url} icon={icon} label={title} />
+  </li>)}
+</ul>

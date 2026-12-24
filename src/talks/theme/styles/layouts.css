@@ -91,3 +91,7 @@
   }
 }
 
+/* Embed pages at the slide's own size, not the screen's */
+.slidev-layout-iframe {
+  --slidev-iframe-raster: 1;
+}

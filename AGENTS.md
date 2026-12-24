@@ -33,7 +33,7 @@ src/
 - **Framework**: Astro with TypeScript (strict mode)
 - **Imports**: Use `@/*` path mapping for src files, absolute imports preferred
 - **Formatting**: Prettier with trailing commas, Tailwind CSS plugin. Always add an empty line at the end of a file.
-- **Linting**: ESLint with Airbnb TypeScript config, Astro plugin
+- **Linting**: ESLint with the typescript-eslint and Astro presets, import order via eslint-plugin-import-x
 - **Types**: Strict TypeScript, use Zod schemas for content collections
 - **Naming**: camelCase for variables/functions, PascalCase for components
 - **Error Handling**: Use TypeScript strict mode, avoid `@ts-ignore` (use sparingly with comments)

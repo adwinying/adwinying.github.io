@@ -1,3 +1,14 @@
 packages:
   - '.'
   - './src/talks/theme'
+
+shamefullyHoist: true
+ignoreWorkspaceRootCheck: true
+
+# Packages that need their install script, e.g. to download a browser
+allowBuilds:
+  esbuild: true
+  playwright-chromium: true
+  sharp: true
+  unrs-resolver: true
+  vue-demi: true

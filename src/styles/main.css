@@ -1,3 +1,54 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --color-midnight: #171a20;
+  --color-night: #0f172a;
+  --color-cream: #efe7d3;
+  --color-mist: #9b9b96;
+  --color-lamp: #ebcb8b;
+
+  --font-serif:
+    "Shippori Mincho", ui-serif, Georgia, Cambria, "Times New Roman", Times,
+    serif;
+  --font-slab: "Roboto Slab", ui-serif, Georgia, serif;
+
+  --container-page: 46rem;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+::selection {
+  background: var(--color-cream);
+  color: var(--color-night);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-cream);
+  outline-offset: 4px;
+}
+
+.prose {
+  --tw-prose-body: var(--color-cream);
+  --tw-prose-headings: var(--color-cream);
+  --tw-prose-lead: var(--color-cream);
+  --tw-prose-links: var(--color-cream);
+  --tw-prose-bold: var(--color-cream);
+  --tw-prose-counters: var(--color-mist);
+  --tw-prose-bullets: var(--color-mist);
+  --tw-prose-hr: --alpha(var(--color-mist) / 30%);
+  --tw-prose-quotes: var(--color-cream);
+  --tw-prose-quote-borders: var(--color-mist);
+  --tw-prose-captions: var(--color-mist);
+  --tw-prose-code: var(--color-cream);
+  --tw-prose-pre-code: var(--color-cream);
+  --tw-prose-pre-bg: var(--color-night);
+  --tw-prose-th-borders: --alpha(var(--color-mist) / 50%);
+  --tw-prose-td-borders: --alpha(var(--color-mist) / 25%);
+}
+
 .prose-lg picture {
   width: 100%;
   text-align: center;
@@ -5,4 +56,77 @@
 
 .prose-lg picture + figcaption {
   margin-top: -24px;
+}
+
+/* Shiki writes the theme's background as an inline style */
+.prose .astro-code {
+  background-color: var(--color-night) !important;
+}
+
+/* Nord's comment colour is unreadable on night */
+.prose .astro-code span[style*="#616E88" i] {
+  color: var(--color-mist) !important;
+}
+
+/*
+ * Page transitions: the old page clears, then the new one fades in, while
+ * whatever both pages share (the rings, the train, a post's title) travels across.
+ */
+::view-transition {
+  background: var(--color-midnight);
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+::view-transition-group(train) {
+  z-index: 1;
+}
+
+::view-transition-group(ring-Home) {
+  z-index: 2;
+}
+
+::view-transition-old(root),
+::view-transition-old(*):only-child {
+  animation-duration: 0.12s;
+}
+
+::view-transition-new(root),
+::view-transition-new(*):only-child {
+  animation-duration: 0.25s;
+  animation-delay: 0.12s;
+}
+
+/* Titles wrap differently on each page, so crossfading them would ghost */
+::view-transition-old(.title) {
+  display: none;
+}
+
+::view-transition-new(.title) {
+  animation-name: none;
+}
+
+::view-transition-old(.title):only-child {
+  display: block;
+}
+
+::view-transition-new(.title):only-child {
+  animation-name: fade-in;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
 }

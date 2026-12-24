@@ -1,15 +1,15 @@
 ---
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
-import { getCollection } from "astro:content";
+import { getCollection, render } from "astro:content";
 
 import Footer from "@/components/Footer.astro";
-import Link from "@/components/Link.astro";
+import PageTitle from "@/components/PageTitle.astro";
 import BlogAuthor from "@/features/blog/BlogAuthor.astro";
 import BlogHeader from "@/features/blog/BlogHeader.astro";
 import TagLinks from "@/features/blog/TagLinks.astro";
 import BaseLayout from "@/layouts/base.astro";
-import { cn } from "@/utils/css";
+import { formatDate } from "@/utils/date";
 
 export async function getStaticPaths() {
   const posts = await getCollection(
@@ -18,7 +18,7 @@ export async function getStaticPaths() {
   );
 
   return posts.map((post) => ({
-    params: { slug: post.slug },
+    params: { slug: post.id },
     props: { post },
   }));
 }
@@ -30,61 +30,39 @@ interface Props {
 const { post } = Astro.props;
 const { date, title, excerpt, thumbnail, tags } = post.data;
 
-const { Content } = await post.render();
+const { Content } = await render(post);
 ---
 
 <BaseLayout title={title} description={excerpt} image={thumbnail} isPost>
   <BlogHeader />
 
-  <article class="mx-auto w-full max-w-blog p-5 pb-9">
-    <div class="mb-8 font-sans">
-      {
-        thumbnail && (
-          <Image
-            class="mb-5 aspect-video w-full object-cover"
-            src={thumbnail}
-            alt={title}
-            widths={[350, 700, 1400]}
-          />
-        )
-      }
+  <main class="mx-auto w-full max-w-page px-6">
+    <article>
+      <PageTitle transitionName={`post-${post.id}`}>{title}</PageTitle>
 
-      <h1 class="mb-1 text-5xl font-bold text-gray-900">{title}</h1>
-
-      <span class="inline-block text-sm text-gray-600">
-        {
-          Intl.DateTimeFormat("en-GB", {
-            day: "2-digit",
-            month: "short",
-            year: "numeric",
-          }).format(date)
-        }
-        {" | "}
+      <div class="mt-5 flex flex-wrap gap-x-6 gap-y-1 text-mist">
+        <time datetime={date.toISOString()}>{formatDate(date)}</time>
         <TagLinks tags={tags} />
-      </span>
-    </div>
+      </div>
 
-    <div
-      class={cn(
-        "prose prose-lg max-w-none font-serif",
-        "prose-headings:font-sans prose-figcaption:text-center",
-        "prose-figcaption:font-sans prose-figcaption:text-sm",
+      {thumbnail && (
+        <Image
+          class="mt-10 aspect-video w-full object-cover"
+          src={thumbnail}
+          alt=""
+          widths={[350, 700, 1400]}
+        />
       )}
-    >
-      <Content />
 
-      <hr />
-    </div>
+      <div
+        class="prose prose-lg mt-10 max-w-none font-slab font-[350] prose-headings:font-serif prose-a:font-[350] prose-strong:font-medium prose-th:font-medium prose-a:decoration-mist prose-a:underline-offset-4 hover:prose-a:text-mist prose-figcaption:text-center"
+      >
+        <Content />
+      </div>
+    </article>
 
-    <BlogAuthor class="mb-9 mt-14 font-sans text-base" />
-
-    <Link
-      href="/blog"
-      class="font-sans !text-gray-900 underline underline-offset-2"
-    >
-      &larr; Back to all posts
-    </Link>
-  </article>
+    <BlogAuthor class="mt-20" />
+  </main>
 
   <Footer />
 </BaseLayout>

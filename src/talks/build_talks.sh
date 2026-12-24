@@ -18,8 +18,12 @@ for DIR in $DIRS; do
   # Extract date from directory
   DATE=$(echo "$DIR" | grep -Eo '[0-9]{4}-[0-9]{2}-[0-9]{2}')
 
-  # Build talk
-  pnpm retry -n 10 -- slidev build --base "/talks/$DATE/" --out "../../../dist/talks/$DATE" "src/talks/$DATE/slides.md"
+  # Build talk, retrying because the PDF export is flaky
+  TRIES=0
+  until pnpm exec slidev build --base "/talks/$DATE/" --out "../../../dist/talks/$DATE" "src/talks/$DATE/slides.md"; do
+    TRIES=$((TRIES + 1))
+    [ "$TRIES" -lt 10 ] || exit 1
+  done
 done
 
 echo "Done!"

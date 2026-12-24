@@ -2,6 +2,8 @@
 import { getCollection } from "astro:content";
 
 import Footer from "@/components/Footer.astro";
+import IconLink from "@/components/IconLink.astro";
+import PageTitle from "@/components/PageTitle.astro";
 import BlogHeader from "@/features/blog/BlogHeader.astro";
 import BlogPostEntries from "@/features/blog/BlogPostEntries.astro";
 import BaseLayout from "@/layouts/base.astro";
@@ -15,17 +17,23 @@ const posts = await getCollection(
 <BaseLayout title="Blog" description="A place to gather and sort thoughts.">
   <BlogHeader />
 
-  <BlogPostEntries
-    class="mx-auto mb-12 mt-4 w-full max-w-blog flex-grow px-5"
-    posts={posts
-      .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
-      .map((post) => ({
-        url: `/${post.slug}/`,
-        title: post.data.title,
-        date: post.data.date,
-        tags: post.data.tags ?? [],
-      }))}
-  />
+  <main class="mx-auto w-full max-w-page px-6">
+    <div class="flex items-center gap-2">
+      <PageTitle>Blog</PageTitle>
+      <IconLink href="/blog/rss.xml" icon="Rss" label="RSS feed" />
+    </div>
+
+    <BlogPostEntries
+      class="mt-14"
+      posts={posts
+        .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+        .map((post) => ({
+          url: `/${post.id}/`,
+          title: post.data.title,
+          date: post.data.date,
+        }))}
+    />
+  </main>
 
   <Footer />
 </BaseLayout>

@@ -1,6 +1,6 @@
 ---
-import TagLinks from "@/features/blog/TagLinks.astro";
 import { cn } from "@/utils/css";
+import { formatDate } from "@/utils/date";
 
 interface Props {
   class?: string;
@@ -8,38 +8,37 @@ interface Props {
     url: string;
     title: string;
     date: Date;
-    tags?: string[];
   }[];
 }
 
 const { posts } = Astro.props;
+const years = [...new Set(posts.map(({ date }) => date.getFullYear()))];
 ---
 
-<div class={cn("flex flex-col space-y-8", Astro.props.class)}>
-  {
-    posts.map((post) => {
-      const { url, title, date } = post;
-      const tags = post.tags ?? [];
+<div class={cn("space-y-12", Astro.props.class)}>
+  {years.map((year) => <section class="sm:grid sm:grid-cols-[6rem_1fr]">
+    <h2 class="mb-3 text-2xl text-mist sm:mb-0">{year}</h2>
 
-      return (
-        <div class="flex flex-col space-y-0.5">
-          <a href={url}>
-            <h2 class="text-3xl font-bold text-gray-900">{title}</h2>
+    <ul class="space-y-4">
+      {posts
+        .filter(({ date }) => date.getFullYear() === year)
+        .map(({ url, title, date }) => <li
+          class="flex items-baseline justify-between gap-6"
+        >
+          <a
+            style={`view-transition-name: post-${url.replaceAll("/", "")}; view-transition-class: title`}
+            href={url}
+            class="text-pretty text-xl leading-8 hover:text-mist"
+          >
+            {title}
           </a>
-
-          <span class="inline-block text-sm text-gray-600">
-            {Intl.DateTimeFormat("en-GB", {
-              day: "2-digit",
-              month: "short",
-              year: "numeric",
-            }).format(date)}
-
-            {" | "}
-
-            <TagLinks tags={tags} />
-          </span>
-        </div>
-      );
-    })
-  }
+          <time
+            datetime={date.toISOString()}
+            class="whitespace-nowrap text-mist"
+          >
+            {formatDate(date).replace(` ${year}`, "")}
+          </time>
+        </li>)}
+    </ul>
+  </section>)}
 </div>

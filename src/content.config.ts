@@ -1,6 +1,9 @@
-import { defineCollection, z } from "astro:content";
+import { glob } from "astro/loaders";
+import { z } from "astro/zod";
+import { defineCollection } from "astro:content";
 
 const postCollection = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/posts" }),
   schema: ({ image }) =>
     z.object({
       draft: z.boolean(),
@@ -13,7 +16,7 @@ const postCollection = defineCollection({
 });
 
 const talkCollection = defineCollection({
-  type: "data",
+  loader: glob({ pattern: "*.yml", base: "./src/content/talks" }),
   schema: () =>
     z.object({
       title: z.string(),

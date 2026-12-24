@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 
 import Footer from "@/components/Footer.astro";
+import PageTitle from "@/components/PageTitle.astro";
 import BlogHeader from "@/features/blog/BlogHeader.astro";
 import BlogPostEntries from "@/features/blog/BlogPostEntries.astro";
 import BaseLayout from "@/layouts/base.astro";
@@ -16,11 +17,10 @@ export async function getStaticPaths() {
   return tags.map((tag) => {
     const filteredPosts = posts
       .filter((post) => post.data.tags.includes(tag))
-      .map(({ slug, data }) => ({
+      .map(({ id, data }) => ({
         title: data.title,
-        slug,
+        id,
         date: data.date,
-        tags: data.tags,
       }));
 
     return {
@@ -44,22 +44,20 @@ const { posts } = Astro.props;
 >
   <BlogHeader />
 
-  <div class="mb-12 mt-4 flex-grow mx-auto w-full max-w-blog px-5">
-    <h1 class="mb-6 font-sans text-4xl font-bold">
-      Posts Tagged: {tag}
-    </h1>
+  <main class="mx-auto w-full max-w-page px-6">
+    <PageTitle>Posts tagged {tag}</PageTitle>
 
     <BlogPostEntries
+      class="mt-14"
       posts={posts
         .sort((a, b) => b.date.getTime() - a.date.getTime())
         .map((post) => ({
-          url: `/${post.slug}/`,
+          url: `/${post.id}/`,
           title: post.title,
           date: post.date,
-          tags: post.tags,
         }))}
     />
-  </div>
+  </main>
 
   <Footer />
 </BaseLayout>

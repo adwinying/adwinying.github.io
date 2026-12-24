@@ -77,6 +77,7 @@ IE11💕
 ### ネイティブなESインポート
 
 <div class="w-1/3 mb-8">
+
 ```ts
 import react from "react";
 ```
@@ -141,6 +142,7 @@ MacOS Mojave・Windows 10からダークモードの対応
 # メディアクエリー
 
 <div class="w-2/5">
+
 ```css
 @media (prefers-color-scheme: dark) {
   body {

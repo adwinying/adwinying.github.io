@@ -1,0 +1,21 @@
+---
+import { Icon } from "@/components/icons/Icons";
+
+interface Props {
+  href: string;
+  icon: keyof typeof Icon;
+  label: string;
+}
+
+const { href, icon, label } = Astro.props;
+const IconComponent = Icon[icon];
+---
+
+<a
+  href={href}
+  class="block p-2.5 text-mist hover:text-cream"
+  aria-label={label}
+  title={label}
+>
+  <IconComponent class="h-6 w-6" />
+</a>

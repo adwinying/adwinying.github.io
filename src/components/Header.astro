@@ -1,29 +1,59 @@
 ---
+import Logo from "@/components/Logo.astro";
+import { type StopName, stops, ringTransition } from "@/components/stops";
 import { cn } from "@/utils/css";
 
 type Props = {
-  width?: "blog";
+  current?: StopName;
 };
 
-const { width } = Astro.props;
-const widthClass = width === "blog" ? "max-w-blog" : "container";
+const { current } = Astro.props;
+const links = [{ name: "Home", url: "/" }, ...stops];
 ---
 
-<header
-  class={cn(
-    "container mx-auto flex items-center space-x-3 px-5 py-7",
-    widthClass,
-  )}
->
-  <a href="/" class="font-title text-3xl tracking-wider" aria-label="iAdwin">
-    iA
-  </a>
-
-  {
-    Astro.slots.has("default") && (
-      <span class="h-9 border-r-[2.5px] border-black" />
-    )
-  }
-
-  <slot />
+<header class="overflow-hidden">
+  <nav class="mx-auto max-w-page px-6 pb-14 pt-10 sm:pb-20" aria-label="Main">
+    <ol
+      style="view-transition-name: line"
+      class={cn(
+        "relative flex gap-5 min-[360px]:text-lg sm:gap-12",
+        "before:absolute before:left-1 before:top-[6px] before:w-screen",
+        "before:border-t-[1.5px] before:border-cream",
+      )}
+    >
+      {links.map(({ name, url }) => <li>
+        <a
+          href={url}
+          class={cn(
+            "group relative block whitespace-nowrap hover:text-lamp",
+            name === current && "text-lamp",
+          )}
+          aria-current={name === current ? "true" : undefined}
+        >
+          <span
+            class={cn(
+              "mb-2 block h-[13px] w-[13px] rounded-full border-[1.5px]",
+              "border-cream bg-midnight group-hover:border-lamp",
+              url === "/" && "-mt-0.5 mb-1.5 h-[17px] w-[17px] border-4",
+            )}
+            style={ringTransition(name)}
+          />
+          {name === current && (
+            <span
+              class="absolute left-0 top-0 h-[13px] w-[13px] rounded-full bg-lamp"
+              style="view-transition-name: train"
+            />
+          )}
+          {url === "/" ? (
+            <>
+              <Logo class="inline h-[1.15em] align-baseline" />
+              <span class="sr-only">{name}</span>
+            </>
+          ) : (
+            name
+          )}
+        </a>
+      </li>)}
+    </ol>
+  </nav>
 </header>

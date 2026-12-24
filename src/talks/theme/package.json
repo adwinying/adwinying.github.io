@@ -13,6 +13,7 @@
       "favicon": "https://iadw.in/favicon.svg",
       "routerMode": "hash",
       "lineNumbers": true,
+      "preloadImages": false,
       "fonts": {
         "mono": "HackGen Console, Inconsolata",
         "sans": "Open Sans, BIZ UDGothic",
@@ -24,10 +25,8 @@
     }
   },
   "dependencies": {
-    "@slidev/client": "^0.42.5",
-    "@slidev/types": "^0.22.7",
-    "codemirror-theme-vars": "^0.1.1",
-    "prism-theme-vars": "^0.2.2",
-    "theme-vitesse": "^0.1.12"
+    "@slidev/client": "^53.5.2",
+    "@slidev/types": "^53.5.2",
+    "theme-vitesse": "^1.0.0"
   }
 }

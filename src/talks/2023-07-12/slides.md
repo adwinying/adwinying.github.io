@@ -130,12 +130,6 @@ layout: section
 layout: section
 ---
 
-<style>
-.title:has(+ .slidev-vclick-target:not(.slidev-vclick-hidden)) {
-  @apply line-through
-}
-</style>
-
 <h1 class="title">PDF</h1>
 
 <div v-click class="-mt-4 text-neutral-400">
