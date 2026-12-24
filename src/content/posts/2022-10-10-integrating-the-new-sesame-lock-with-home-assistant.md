@@ -12,7 +12,7 @@ slug: integrating-the-new-sesame-lock-with-home-assistant
 
 ---
 
-<div class="bg-slate-200 py-4 px-6 rounded">
+<div class="bg-night py-4 px-6 rounded">
 <b>[Update 2024/02/04]:</b> Instead of using Sesame's Web APIs, I <a href="/removing-cloud-dependency-of-sesame-lock-with-esphome">reintegrated my Sesame Lock without depending on the cloud</a> using an ESP32 module.
 </div>
 

@@ -13,7 +13,7 @@ slug: a-better-way-to-integrate-tailscale-on-your-fly-io-powered-app
 
 ---
 
-<div class="bg-slate-200 py-4 px-6 rounded">
+<div class="bg-night py-4 px-6 rounded">
 <b>[Update 2024/02/14]:</b> The Tailscale docs seemed to have updated and now follows the changes described in this post.
 </div>
 
