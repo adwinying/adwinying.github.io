@@ -1,14 +1,9 @@
 ---
 import IconLink from "@/components/IconLink.astro";
 import { connect } from "@/features/landing/data";
-import { cn } from "@/utils/css";
-
-interface Props {
-  class?: string;
-}
 ---
 
-<ul class={cn("-ml-2.5 flex", Astro.props.class)}>
+<ul class="-ml-2.5 flex">
   {connect.map(({ title, icon, url }) => <li>
     <IconLink href={url} icon={icon} label={title} />
   </li>)}

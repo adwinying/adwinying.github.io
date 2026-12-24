@@ -4,6 +4,9 @@ type Curve = [Point, Point, Point, Point];
 // The line leaves the stops at (0, SKY_HEIGHT) and climbs away to the right.
 export const SKY_HEIGHT = 260;
 
+/** Radius of a star's hit area. */
+export const STAR_REACH = 8;
+
 const curves: Curve[] = [
   [
     { x: 0, y: SKY_HEIGHT },
@@ -50,22 +53,33 @@ const scatter = (seed: string) =>
 type Post = { slug: string; title: string; date: Date; length: number };
 
 /** Places posts along the line by date, newest nearest the stops. */
-export function plotStars(posts: Post[]) {
+export function plotStars(posts: Post[], scaleX: number) {
   const times = posts.map(({ date }) => date.getTime());
   const newest = Math.max(...times);
   const span = newest - Math.min(...times) || 1;
   const longest = Math.max(...posts.map(({ length }) => length));
 
+  const placed: Point[] = [];
+
   return posts.map(({ slug, title, date, length }) => {
     const age = (newest - date.getTime()) / span;
     const t = 0.6 + age * 1.35;
-    const { x, y } = pointAt(curves[t < 1 ? 0 : 1], t % 1);
+    const point = pointAt(curves[t < 1 ? 0 : 1], t % 1);
+    let x = point.x * scaleX;
+    let y = point.y + scatter(slug) * (50 + age * 40);
+
+    // Drift down, each at its own slant, until clear of other stars' hit areas
+    while (placed.some((p) => Math.hypot(p.x - x, p.y - y) < STAR_REACH * 2)) {
+      x += scatter(title) * 2;
+      y += 1;
+    }
+    placed.push({ x, y });
 
     return {
       slug,
       title,
       x: Math.round(x),
-      y: Math.round(y + scatter(slug) * (50 + age * 40)),
+      y: Math.round(y),
       radius: 1.5 + 3 * Math.sqrt(length / longest),
       twinkleSeconds: 4 + scatter(title) * 1.5,
     };

@@ -5,6 +5,7 @@ import ConnectLinks from "@/components/ConnectLinks.astro";
 import { stops, ringTransition } from "@/components/stops";
 import {
   SKY_HEIGHT,
+  STAR_REACH,
   linePath,
   plotStars,
   squeeze,
@@ -13,18 +14,17 @@ import {
 import { cn } from "@/utils/css";
 
 const posts = await getCollection("posts", ({ data }) => !data.draft);
-const stars = plotStars(
-  posts.map(({ id, data, body = "" }) => ({
-    slug: id,
-    title: data.title,
-    date: data.date,
-    length: body.length,
-  })),
-);
+const starPosts = posts.map(({ id, data, body = "" }) => ({
+  slug: id,
+  title: data.title,
+  date: data.date,
+  length: body.length,
+}));
 
+// Titles sit left of their star, or centred below it where there is less room
 const skies = [
-  { scaleX: 1, visibility: "portrait:hidden" },
-  { scaleX: 0.45, visibility: "landscape:hidden" },
+  { scaleX: 1, visibility: "portrait:hidden", centerTitles: false },
+  { scaleX: 0.45, visibility: "landscape:hidden", centerTitles: true },
 ];
 ---
 
@@ -33,7 +33,7 @@ const skies = [
   <div class="mx-auto grid w-fit grid-rows-[1fr_auto_1fr] pl-[34px] pr-6">
     <div class="sky-space">
       {/* Pointer-only extra: the Blog page lists the same posts */}
-      {skies.map(({ scaleX, visibility }) => <svg
+      {skies.map(({ scaleX, visibility, centerTitles }) => <svg
         class={cn("sky", visibility)}
         height={SKY_HEIGHT}
         aria-hidden="true"
@@ -48,27 +48,29 @@ const skies = [
           d={squeeze(linePath, scaleX)}
           pathLength="1"
         ></path>
-        {stars.map(({ slug, title, x, y, radius, twinkleSeconds }) => <a
-          href={`/${slug}/`}
-          class="star"
-          tabindex="-1"
-        >
-          <circle cx={x * scaleX} cy={y} r="11" fill="transparent" />
-          <circle
-            class="star-dot"
-            cx={x * scaleX}
-            cy={y}
-            r={radius}
-            style={`--twinkle: ${twinkleSeconds.toFixed(2)}s`}
-          />
-          <text
-            x={x * scaleX + (x > 450 ? -14 : 14)}
-            y={y + 5}
-            text-anchor={x > 450 ? "end" : "start"}
+        {plotStars(starPosts, scaleX).map(
+          ({ slug, title, x, y, radius, twinkleSeconds }) => <a
+            href={`/${slug}/`}
+            class="star"
+            tabindex="-1"
           >
-            {title}
-          </text>
-        </a>)}
+            <circle cx={x} cy={y} r={STAR_REACH} fill="transparent" />
+            <circle
+              class="star-dot"
+              cx={x}
+              cy={y}
+              r={radius}
+              style={`--twinkle: ${twinkleSeconds.toFixed(2)}s`}
+            />
+            <text
+              x={centerTitles ? "50%" : x - 14}
+              y={y + (centerTitles ? 26 : 5)}
+              text-anchor={centerTitles ? "middle" : "end"}
+            >
+              {title}
+            </text>
+          </a>,
+        )}
       </svg>)}
     </div>
 
@@ -182,9 +184,12 @@ const skies = [
 
   .star-dot {
     fill: var(--color-cream);
+    pointer-events: none;
   }
 
   .star text {
+    /* The longest title still fits across a phone */
+    font-size: min(1rem, 2.9vw);
     fill: var(--color-cream);
     paint-order: stroke;
     stroke: var(--color-midnight);
